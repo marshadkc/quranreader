@@ -417,3 +417,32 @@ h1 small.note{font-size:14px;font-weight:400}
 @media (max-width:440px){.langbtn{margin-right:8px;padding:3px 8px;font-size:13px}}
 @media (max-width:440px){.top{gap:8px;padding:10px 12px}.langbtn,.who,.theme{margin-right:0}.who{max-width:80px}}
 @media (max-width:340px){.who{max-width:42px}}
+/* Tajweed guide: language switch, section links, colour key, rule cards, stopping signs */
+.tjlang{display:inline-flex;margin:4px 0 8px}
+.tjnav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.tjnav a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;text-decoration:none;color:var(--ink);background:var(--surface)}
+.tjnav a:hover{border-color:var(--accent)}
+.tjsec{margin:22px 0 8px;scroll-margin-top:64px}
+.tjrule,.tjkey li{scroll-margin-top:64px}
+.tjrule h3{margin:0 0 4px;font-size:18px}
+.tjrule h3 i,.tjkey i,.tjtag i{font-style:normal}
+.tjrule .hi{font-size:15px}
+.tjrule p{line-height:1.6;margin:6px 0}
+.tjrule p.ur,.sub.ur{font-size:18px;line-height:2.1;text-align:right}
+.tjtag{font-size:13px;color:var(--muted)}
+.t-no{color:var(--muted)}
+.tjkey ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tjkey li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:6px 0;border-top:1px solid var(--line)}
+.tjkey li:first-child{border-top:0}
+.tjkey li:target,.tjrule:target{outline:2px solid var(--honey);outline-offset:4px;border-radius:8px}
+.tjkey .kname{font-weight:600;min-width:9em}
+.tjkey .kwhat{color:var(--muted);font-size:14px}
+.tjkey .kcards{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.tjkey .kcards a{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;text-decoration:none;color:var(--accent)}
+.tjkey .t-gh,.tjrule .t-gh,.tjtag .t-gh{color:var(--t-gh)}.tjkey .t-ik,.tjtag .t-ik{color:var(--t-ik)}.tjkey .t-iq,.tjtag .t-iq{color:var(--t-iq)}.tjkey .t-id,.tjtag .t-id{color:var(--t-id)}.tjkey .t-qa,.tjtag .t-qa{color:var(--t-qa)}.tjkey .t-md,.tjtag .t-md{color:var(--t-md)}.tjkey .t-sl,.tjtag .t-sl{color:var(--t-sl)}
+.tjsigns{border-collapse:collapse;width:100%}
+.tjsigns th{font-family:"IndoPak",var(--f-ar);font-size:30px;font-weight:400;color:var(--accent);padding:8px 14px 8px 4px;vertical-align:top;white-space:nowrap;text-align:center;width:3.2em}
+.tjsigns td{padding:6px 0;border-top:1px solid var(--line)}
+.tjsigns tr:first-child td{border-top:0}
+.tjsigns p{margin:2px 0}
+.tjex a.mpage .note[dir]{white-space:nowrap}

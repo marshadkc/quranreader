@@ -2,7 +2,8 @@
 // practice quiz, word parts and the Ayah Honeycomb.
 import { renderHive } from "./hive.js";
 import { formsOf, formsHTML, formLabel, formHL, trickOf, switchQuestion } from "./forms.js";
-import { mushaf, tajweedGuide } from "./mushaf.js";
+import { mushaf } from "./mushaf.js";
+import { tajweedGuide } from "./tajweed.js";
 import { deva } from "./translit.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -72,9 +73,10 @@ export const lv = (w) => state.level[w.k] || 0;
 export const setLevel = (w, n) => { state.level[w.k] = Math.max(0, Math.min(3, n)); store.set("shape", state.level); };
 export function addHoney(n) { state.honey += n; store.set("honey", state.honey); $("#jar").textContent = state.honey; }
 const LABEL = ["new", "learning", "almost", "known"];
-const VERSION_NO = 48; // keep in step with VERSION in sw.js
+const VERSION_NO = 49; // keep in step with VERSION in sw.js
 // What's new, shown once after the app updates on a device (newest first; add a line with each version)
 const CHANGES = {
+  49: ["Tajweed guide: every rule now has its own card, in English, Urdu or Hindi: nūn and mīm sākin, all the kinds of madd, the lām of Allah, sun and moon letters, heavy and light letters, hamzat al-waṣl and the stopping signs, each with examples from the Mushaf."],
   48: ["🌐 The meaning language and script switches now stay in reach: tap the 🌐 button in the top bar anywhere in a long sūrah, no need to scroll back up."],
   46: ["📜 Why revealed now starts with a short, plain summary of what happened, in your language, before the full report."],
   45: ["📜 Search has a list of every āyah with a reason of revelation, each named in a few words (for example Tayammum: ʿĀʾishah's lost necklace). Tap one to read its report.", "✉️ Found a mistake in a meaning, translation or report? The About page now says where to write."],
@@ -396,7 +398,7 @@ const versesClass = (ws) => { const ls = readLangs(ws); return ls.length ? LANGS
 // Up to two languages at once: picking a third drops the one picked first; None hides them all
 const langHTML = (ws) => `<div class="seg" aria-label="Meaning languages">
   ${[...langsOf(ws), "none"].map((l) => `<button data-lang="${l}" aria-pressed="${l === "none" ? !readLangs(ws).length : readLangs(ws).includes(l)}">${LANG_NAME[l] || "None"}</button>`).join("")}</div>`;
-function pickLang(l) {
+export function pickLang(l) {
   const ls = state.langs.filter((x) => x !== l);
   state.langs = l === "none" ? [] : state.langs.includes(l) ? ls : [...ls, l].slice(-2);
   store.set("langs", state.langs);
